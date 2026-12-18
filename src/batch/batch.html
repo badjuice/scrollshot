@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Batch capture · Scrollshot</title>
+  <link rel="icon" href="../../icons/icon32.png">
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="../shared/pages.css">
+  <link rel="stylesheet" href="batch.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../captures/captures.html" title="Your captures"><img src="../../icons/icon48.png" width="28" height="28" alt="">Batch capture</a>
+    <span class="grow"></span>
+    <a class="icon-link" href="../captures/captures.html" title="Your captures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5L6 20"/></svg></a>
+    <a class="icon-link" href="../options/options.html" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></a>
+  </header>
+  <div class="wrap">
+    <section class="panel">
+      <h1>Capture a list of pages</h1>
+      <p class="sub">Put one address on each line (up to 200). Each page is opened in a separate window, captured whole and kept in <a href="../captures/captures.html">Your captures</a>. With <i>Download right away</i> on in the settings, each is saved as well.</p>
+      <textarea id="urls" spellcheck="false" placeholder="https://example.com/&#10;https://example.org/page"></textarea>
+      <div class="bar">
+        <span id="count" class="muted"></span>
+        <span class="grow"></span>
+        <button type="button" class="btn ghost" id="tabs">Add open tabs</button>
+        <button type="button" class="btn ghost" id="clear">Clear</button>
+        <button type="button" class="btn primary" id="start">Start</button>
+        <button type="button" class="btn danger" id="stop" hidden>Stop</button>
+      </div>
+      <p class="note">The window with the pages has to stay in front while it works: browsers only take pictures of what's on screen.</p>
+    </section>
+    <ol id="list" class="list"></ol>
+  </div>
+  <script src="../shared/settings.js"></script>
+  <script src="../shared/save.js"></script>
+  <script src="batch.js"></script>
+</body>
+</html>

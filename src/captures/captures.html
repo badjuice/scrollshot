@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your captures · Scrollshot</title>
+  <link rel="icon" href="../../icons/icon32.png">
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="../shared/pages.css">
+  <link rel="stylesheet" href="captures.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#"><img src="../../icons/icon48.png" width="28" height="28" alt="">Your captures</a>
+    <span class="grow"></span>
+    <input type="search" id="q" placeholder="Search titles and addresses" aria-label="Search">
+    <span class="seg" role="radiogroup" aria-label="Show">
+      <button type="button" data-f="all" aria-checked="true">All</button>
+      <button type="button" data-f="star" aria-checked="false">★ Favourites</button>
+    </span>
+    <a class="icon-link" href="../batch/batch.html" title="Batch capture"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></a>
+    <a class="icon-link" href="../options/options.html" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></a>
+  </header>
+  <div class="wrap">
+    <p class="summary" id="summary"></p>
+    <div id="grid" class="grid"></div>
+    <div id="empty" class="empty" hidden>
+      <img src="../../icons/icon128.png" width="72" height="72" alt="">
+      <h2 id="emptyH">No captures yet</h2>
+      <p id="emptyP">Click the Scrollshot button on any page to capture it. Your screenshots are kept here, on this computer only.</p>
+    </div>
+  </div>
+  <script src="../shared/settings.js"></script>
+  <script src="../shared/db.js"></script>
+  <script src="../shared/save.js"></script>
+  <script src="captures.js"></script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scrollshot settings</title>
+  <link rel="icon" href="../../icons/icon32.png">
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="side">
+      <div class="brand">
+        <img src="../../icons/icon128.png" alt="" width="36" height="36">
+        <div><b>Scrollshot</b><span class="ver" id="ver"></span></div>
+      </div>
+      <nav class="nav" aria-label="Sections">
+        <a href="#settings" data-page="settings" class="tone-blue">
+          <span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></span>
+          <span class="nl">Settings<small>Capturing, PDF, files</small></span>
+        </a>
+        <a href="../captures/captures.html" class="tone-teal">
+          <span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5L6 20"/></svg></span>
+          <span class="nl">Your captures<small>Everything you took</small></span>
+        </a>
+        <a href="../batch/batch.html" class="tone-violet">
+          <span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span>
+          <span class="nl">Batch capture<small>A list of pages at once</small></span>
+        </a>
+        <a href="#changelog" data-page="changelog" class="tone-pink">
+          <span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.3L20 9l-4.4 3.8L17 18.5 12 15.6 7 18.5l1.4-5.7L4 9l5.8-.7z"/></svg></span>
+          <span class="nl">What's new<small>Changelog</small></span>
+        </a>
+      </nav>
+      <footer class="credits">
+        <span>Made by <a href="https://github.com/badjuice" target="_blank" rel="noopener" title="BadJuice on GitHub">BadJuice</a></span>
+        <small>Built with <a href="https://claude.com/claude-code" target="_blank" rel="noopener">Claude Code</a> · GPL-2.0</small>
+      </footer>
+    </aside>
+
+    <main>
+      <!-- ============================== SETTINGS -->
+      <section class="page" id="page-settings" data-page="settings">
+        <header class="page-h">
+          <div><h1>Settings</h1><p class="sub">Click the Scrollshot button, press <kbd id="keyPage">Alt+Shift+S</kbd>, or right-click a page to capture it.</p></div>
+          <span id="savedFlag" class="flag" aria-live="polite"></span>
+        </header>
+
+        <section class="card tone-orange">
+          <div class="card-h">
+            <span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <div><h2>Capturing</h2><p>What gets captured and how</p></div>
+          </div>
+          <label class="toggle">
+            <input id="askMode" type="checkbox"><span class="sw" aria-hidden="true"></span>
+            <span><b>Ask what to capture</b><small>The button offers <i>Whole page</i>, <i>Visible part</i> or <i>Select an area</i> instead of capturing the whole page straight away.</small></span>
+          </label>
+          <div class="row">
+            <span><b>File type</b><small>What the Save button and automatic downloads make</small></span>
+            <span class="seg" role="radiogroup" aria-label="File type" data-key="fileType">
+              <button type="button" data-v="png">PNG</button><button type="button" data-v="jpeg">JPEG</button><button type="button" data-v="pdf">PDF</button>
+            </span>
+          </div>
+          <div class="row" id="qualityRow">
+            <span><b>JPEG quality</b><small>Also used for the pictures inside PDFs. Lower makes smaller files.</small></span>
+            <span class="range"><input type="range" id="jpegQuality" min="50" max="100" step="1"><output id="jpegQualityOut"></output></span>
+          </div>
+          <div class="row">
+            <span><b>Pause between scrolls</b><small>Gives pages time to draw what scrolls into view. Raise it if parts come out blank.</small></span>
+            <span class="range"><input type="range" id="pause" min="0" max="2000" step="50"><output id="pauseOut"></output></span>
+          </div>
+          <label class="toggle">
+            <input id="waitImages" type="checkbox"><span class="sw" aria-hidden="true"></span>
+            <span><b>Wait for pictures to load</b><small>Before each shot, waits (up to 4 seconds) for pictures that load as you scroll. Slower, but fewer grey boxes.</small></span>
+          </label>
+          <label class="toggle">
+            <input id="evidence" type="checkbox"><span class="sw" aria-hidden="true"></span>
+            <span><b>Evidence mode</b><small>Saved files get a band with the page address, the date, time and time zone, and a SHA-256 checksum of the pixels, so anyone can later check the screenshot wasn't changed. Files are always saved without loss (PNG, or PDF with lossless pictures).</small></span>
+          </label>
+        </section>
+
+        <section class="card tone-red">
+          <div class="card-h">
+            <span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6" stroke-linecap="round"/></svg></span>
+            <div><h2>PDF</h2><p>How PDFs are laid out</p></div>
+          </div>
+          <div class="row">
+            <span><b>Paper size</b><small><i>Full image</i> keeps the page as one long sheet (split only when it's taller than PDF readers allow)</small></span>
+            <span class="seg" role="radiogroup" aria-label="Paper size" data-key="paper">
+              <button type="button" data-v="full">Full image</button><button type="button" data-v="letter">Letter</button><button type="button" data-v="legal">Legal</button><button type="button" data-v="a4">A4</button>
+            </span>
+          </div>
+          <label class="toggle">
+            <input id="smartSplit" type="checkbox"><span class="sw" aria-hidden="true"></span>
+            <span><b>Smart page splitting</b><small>Ends each page at a gap between lines, so text isn't cut in half across two pages.</small></span>
+          </label>
+          <label class="toggle">
+            <input id="pdfLinks" type="checkbox"><span class="sw" aria-hidden="true"></span>
+            <span><b>Clickable links</b><small>Links on the page still open when clicked in the PDF.</small></span>
+          </label>
+          <label class="toggle">
+            <input id="searchable" type="checkbox"><span class="sw" aria-hidden="true"></span>
+            <span><b>Searchable text</b><small>The page's words are hidden under the picture, so you can search and copy them. Works for languages written in Latin letters.</small></span>
+          </label>
+          <label class="toggle">
+            <input id="stamp" type="checkbox"><span class="sw" aria-hidden="true"></span>
+            <span><b>Stamp the address and date</b><small>Prints where and when the page was captured at the top of the first page.</small></span>
+          </label>
+        </section>
+
+        <section class="card tone-blue">
+          <div class="card-h">
+            <span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+            <div><h2>Downloads</h2><p>Where files go and what happens after a capture</p></div>
+          </div>
+          <div id="needDownloads" class="need">
+            <span>Saving into a folder, choosing where to save and automatic downloads need permission to use the downloads list. Without it, files go straight into Downloads.</span>
+            <button type="button" class="btn info" id="grantDownloads">Allow</button>
+          </div>
+          <label class="field">
+            <span class="lbl">Folder inside Downloads</span>
+            <input id="folder" type="text" spellcheck="false" placeholder="(none: straight into Downloads)" data-dl>
+          </label>
+          <div class="preview"><span class="pv-l">Preview</span><code id="preview"></code></div>
+          <label class="toggle">
+            <input id="saveAs" type="checkbox" data-dl><span class="sw" aria-hidden="true"></span>
+            <span><b>Ask where to save each file</b><small>Opens the save window every time.</small></span>
+          </label>
+          <label class="toggle">
+            <input id="autoDownload" type="checkbox" data-dl><span class="sw" aria-hidden="true"></span>
+            <span><b>Download right away</b><small>Saves each capture as soon as it's taken (in the file type above) instead of opening it in a new tab. It's still kept in <i>Your captures</i>.</small></span>
+          </label>
+          <label class="toggle">
+            <input id="shrinkCopies" type="checkbox"><span class="sw" aria-hidden="true"></span>
+            <span><b>Shrink big copies</b><small>Copies larger than 25 megapixels are made smaller, so Google Docs, Slack and the like accept them when pasted.</small></span>
+          </label>
+        </section>
+
+        <section class="card tone-violet">
+          <div class="card-h">
+            <span class="tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+            <div><h2>Permissions</h2><p>Scrollshot only sees a page when you capture it. These are extra, and only asked for when you use what needs them.</p></div>
+          </div>
+          <label class="toggle">
+            <input id="permDownloads" type="checkbox"><span class="sw" aria-hidden="true"></span>
+            <span><b>Manage downloads</b><small>For the folder, <i>Ask where to save</i> and <i>Download right away</i>.</small></span>
+          </label>
+          <label class="toggle">
+            <input id="permSites" type="checkbox"><span class="sw" aria-hidden="true"></span>
+            <span><b>Read all websites</b><small>Only for <i>Batch capture</i>: lets Scrollshot open and capture pages from your list, and add your open tabs to it.</small></span>
+          </label>
+        </section>
+      </section>
+
+      <!-- ============================== CHANGELOG -->
+      <section class="page tone-pink" id="page-changelog" data-page="changelog" hidden>
+        <header class="page-h">
+          <div><h1>What's new</h1><p class="sub">Every change, newest first.</p></div>
+        </header>
+        <div class="legend">
+          <span class="badge added">Added</span><span class="badge changed">Changed</span><span class="badge removed">Removed</span><span class="badge fixed">Fixed</span>
+        </div>
+        <div id="clog" class="clog"><p class="muted">Loading…</p></div>
+      </section>
+    </main>
+  </div>
+  <script src="../shared/settings.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Screenshot · Scrollshot</title>
+  <link rel="icon" href="../../icons/icon32.png">
+  <link rel="stylesheet" href="../shared/theme.css">
+  <link rel="stylesheet" href="../shared/pages.css">
+  <link rel="stylesheet" href="result.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../captures/captures.html" title="Your captures"><img src="../../icons/icon48.png" width="28" height="28" alt=""></a>
+    <div class="meta grow"><b id="title">Loading…</b><a id="url" target="_blank" rel="noopener"></a></div>
+    <div class="acts">
+      <span class="split">
+        <button type="button" class="btn primary" id="save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Save</span></button>
+        <button type="button" class="btn primary" id="saveMore" aria-label="Save as…" aria-haspopup="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      </span>
+      <button type="button" class="btn info" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copy</button>
+      <button type="button" class="btn" id="edit" style="--tone: var(--violet)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>Edit</button>
+      <button type="button" class="btn danger" id="del"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Delete</button>
+      <a class="icon-link" href="../captures/captures.html" title="Your captures"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></a>
+      <a class="icon-link" href="../options/options.html" target="_blank" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></a>
+    </div>
+  </header>
+  <div id="confirm" class="confirm-bar" hidden>
+    <span>Delete this screenshot? It can't be brought back.</span>
+    <button type="button" class="btn danger" id="delYes">Delete</button>
+    <button type="button" class="btn ghost" id="delNo">Keep it</button>
+  </div>
+  <div class="infobar">
+    <span id="info"></span>
+    <span class="zoom" role="radiogroup" aria-label="Zoom">
+      <button type="button" data-z="fit" aria-checked="true">Fit width</button>
+      <button type="button" data-z="real" aria-checked="false">Actual size</button>
+    </span>
+  </div>
+  <section id="evidence" class="evidence" hidden>
+    <div><b>Evidence</b> <span id="evText"></span></div>
+    <label class="btn ghost">Check a saved file<input type="file" id="verify" accept="image/png" hidden></label>
+    <span id="verifyOut"></span>
+  </section>
+  <main id="shot" class="shot fit"></main>
+  <script src="../shared/settings.js"></script>
+  <script src="../shared/db.js"></script>
+  <script src="../shared/export.js"></script>
+  <script src="../shared/save.js"></script>
+  <script src="result.js"></script>
+</body>
+</html>

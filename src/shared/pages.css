@@ -1,0 +1,25 @@
+/* Layout shared by the result, editor, captures and batch pages. Colours come from theme.css. */
+.top { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 18px;
+  background: color-mix(in srgb, var(--card) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--text); font-weight: 750; letter-spacing: -.01em; }
+.brand img { border-radius: 8px; }
+.top .grow { flex: 1; min-width: 0; }
+.top .meta { min-width: 0; }
+.top .meta b { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.top .meta a, .top .meta small { display: block; color: var(--muted); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-decoration: none; }
+.top .meta a:hover { color: var(--orange); }
+.acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.icon-link { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; color: var(--muted); text-decoration: none; }
+.icon-link:hover { background: var(--field); color: var(--text); }
+.icon-link svg { width: 19px; height: 19px; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 22px 18px 60px; }
+.status { position: fixed; left: 50%; bottom: 20px; translate: -50% 0; z-index: 20; padding: 10px 16px; border-radius: 12px; background: #18181b; color: #f4f4f5;
+  font-weight: 600; font-size: 13px; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+.status.err { background: #7f1d1d; }
+.split { display: inline-flex; }
+.split .btn:first-child { border-radius: 9px 0 0 9px; }
+.split .btn:last-child { border-radius: 0 9px 9px 0; border-left: 1px solid color-mix(in srgb, #fff 30%, transparent); padding-inline: 8px; }
+.menu { position: absolute; z-index: 30; min-width: 170px; padding: 5px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 12px 34px rgba(0,0,0,.2); }
+.menu button { display: flex; justify-content: space-between; gap: 14px; width: 100%; padding: 8px 10px; border: 0; border-radius: 8px; background: none; color: var(--text); font: 600 13px system-ui, sans-serif; cursor: pointer; text-align: left; }
+.menu button:hover { background: var(--field); }
+.menu button small { color: var(--muted); font-weight: 500; }
