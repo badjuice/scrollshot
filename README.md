@@ -4,6 +4,12 @@
 
 <p align="center">Capture a whole web page as one long screenshot, and save it as PNG, JPEG or PDF.</p>
 
+<p align="center">
+  <img src="docs/settings.png" height="240" alt="Settings">
+  &nbsp;
+  <img src="docs/batch.png" height="240" alt="Batch capture">
+</p>
+
 ## What it does
 
 - **The whole page in one click**, top to bottom, with no extra permissions. Fixed headers show up once, not on every screen.
@@ -19,19 +25,10 @@ Shortcuts: **Alt+Shift+S** captures the page, **Alt+Shift+A** an area.
 
 ## Install
 
-First download this project (green **Code** button → **Download ZIP**) and unzip it.
+Download this project (**Code** → **Download ZIP**) and unzip it.
 
-**Helium, Chrome, Brave, Edge and other Chromium browsers**
-
-1. Open `chrome://extensions` and turn on **Developer mode**.
-2. Click **Load unpacked** and pick the unzipped folder.
-
-**Firefox, Zen and other Firefox-based browsers** (version 140 or newer)
-
-1. Open `about:debugging#/runtime/this-firefox`.
-2. Click **Load Temporary Add-on** and pick `manifest.json` in the unzipped folder.
-
-Firefox removes add-ons loaded this way when it closes, because it only keeps ones signed by Mozilla.
+- **Chromium browsers:** `chrome://extensions` → **Developer mode** → **Load unpacked** → pick the folder.
+- **Firefox 140+ and Zen:** `about:debugging#/runtime/this-firefox` → **Load Temporary Add-on** → pick `manifest.json`.
 
 ## Credits & licence
 
